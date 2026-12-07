@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Product - REST + AJAX')}"></head>
+<body>
+	<div th:replace="~{fragments/layout :: nav}"></div>
+	<div class="container">
+		<h3>Product <small class="text-muted fs-6">REST API + AJAX</small></h3>
+		<div class="d-flex justify-content-between mb-3">
+			<form id="searchForm" class="d-flex gap-2">
+				<input id="kw" class="form-control" placeholder="Tìm theo tên...">
+				<button class="btn btn-outline-primary">Tìm</button>
+			</form>
+			<button class="btn btn-success" id="btnAdd">+ Thêm</button>
+		</div>
+		<table class="table table-striped align-middle">
+			<thead><tr><th>ID</th><th>Ảnh</th><th>Tên</th><th>Giá</th><th>Giảm</th><th>SL</th><th>Category</th><th>TT</th><th></th></tr></thead>
+			<tbody id="tbody"></tbody>
+		</table>
+		<ul class="pagination" id="pager"></ul>
+	</div>
+
+	<div class="modal fade" id="modal" tabindex="-1">
+		<div class="modal-dialog">
+			<form id="form" class="modal-content" enctype="multipart/form-data">
+				<div class="modal-header"><h5 class="modal-title" id="modalTitle"></h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+				<div class="modal-body">
+					<input type="hidden" name="productId" id="productId">
+					<div class="mb-2"><label class="form-label">Tên sản phẩm</label>
+						<input class="form-control" name="productName" id="productName" required></div>
+					<div class="row mb-2">
+						<div class="col"><label class="form-label">Đơn giá</label>
+							<input type="number" min="0" step="any" class="form-control" name="unitPrice" id="unitPrice" required></div>
+						<div class="col"><label class="form-label">Giảm giá</label>
+							<input type="number" min="0" step="any" class="form-control" name="discount" id="discount" value="0"></div>
+						<div class="col"><label class="form-label">Số lượng</label>
+							<input type="number" min="0" class="form-control" name="quantity" id="quantity" value="0"></div>
+					</div>
+					<div class="row mb-2">
+						<div class="col"><label class="form-label">Category</label>
+							<select class="form-select" name="categoryId" id="catSelect" required></select></div>
+						<div class="col"><label class="form-label">Trạng thái</label>
+							<select class="form-select" name="status" id="status">
+								<option value="1">Đang bán</option><option value="0">Ngừng bán</option></select></div>
+					</div>
+					<div class="mb-2"><label class="form-label">Mô tả</label>
+						<textarea class="form-control" name="description" id="description" rows="2"></textarea></div>
+					<div class="mb-2"><label class="form-label">Ảnh</label>
+						<input type="file" class="form-control" name="imageFile" accept="image/*">
+						<div class="form-text" id="imgHint"></div></div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+					<button class="btn btn-primary">Lưu</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	<div th:replace="~{fragments/layout :: scripts}"></div>
+	<script src="/js/products.js"></script>
+</body>
+</html>
